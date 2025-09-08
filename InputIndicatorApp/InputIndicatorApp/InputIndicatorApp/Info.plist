@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Input Indicator</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.moderntools.inputindicator</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>InputIndicator</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<!-- LSUIElement disabled - using Dock app mode -->
+	<!-- <key>LSUIElement</key>
+	<true/> -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>需要监听系统输入事件以检测输入法状态变化</string>
+	<key>NSSystemAdministrationUsageDescription</key>
+	<string>需要系统管理权限以监听全局输入事件</string>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>需要辅助功能权限以获取光标位置和输入框状态，用于在正确位置显示输入法状态指示器</string>
+	<key>NSInputMethodUsageDescription</key>
+	<string>需要访问输入法信息以显示当前输入法状态</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2024 Modern Tools. All rights reserved.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>

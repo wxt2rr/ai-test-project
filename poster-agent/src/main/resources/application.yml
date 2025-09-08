@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: poster-agent
+
+# 海报Agent配置
+poster-agent:
+  llm:
+    model: qwen-plus,
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: sk-e9162d546d90485986d4d7b59875cd0f
+    max-tokens: 4096
+    temperature: 0.0
+    timeout: 30000
+  
+  design:
+    default-style: modern
+    default-width: 1920
+    default-height: 1080
+    templates-path: templates
+    fonts-path: fonts
+    images-path: images
+  
+  canvas:
+    max-layers: 50
+    max-elements: 1000
+    default-background-color: "#FFFFFF"
+    enable-history: true
+    max-history-versions: 10
+  
+  storage:
+    type: local
+    local-path: storage
+    bucket-name: poster-agent
+    access-key: ${STORAGE_ACCESS_KEY:}
+    secret-key: ${STORAGE_SECRET_KEY:}
+    region: ${STORAGE_REGION:us-east-1}
+  
+  export:
+    default-format: png
+    default-quality: 90
+    output-path: exports
+    enable-watermark: false
+    watermark-text: "PosterAgent"
+
+# 日志配置
+logging:
+  level:
+    com.posteragent: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/poster-agent.log
+
+# 监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# 安全配置
+security:
+  jwt:
+    secret: ${JWT_SECRET:your-jwt-secret-key-here}
+    expiration: 86400000 # 24小时 

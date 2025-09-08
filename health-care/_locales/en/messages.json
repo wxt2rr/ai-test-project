@@ -1,0 +1,149 @@
+{
+  "extension_name": {
+    "message": "HealthVibe"
+  },
+  "extension_description": {
+    "message": "Personal reminder assistant with customizable notification styles"
+  },
+  "app_title": {
+    "message": "Make reminders a habit"
+  },
+  "my_reminders": {
+    "message": "My Reminders"
+  },
+  "new_reminder": {
+    "message": "New Reminder"
+  },
+  "edit_reminder": {
+    "message": "Edit Reminder"
+  },
+  "template_management": {
+    "message": "Template Management"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "preview": {
+    "message": "Preview"
+  },
+  "test_notification": {
+    "message": "Test Notification"
+  },
+  "preview_execution_time": {
+    "message": "Preview Execution Time"
+  },
+  "select_template": {
+    "message": "Select Notification Template"
+  },
+  "placeholder_config": {
+    "message": "Placeholder Configuration"
+  },
+  "placeholder_format_hint": {
+    "message": "Format: {{placeholder}}=value"
+  },
+  "placeholder_format_desc": {
+    "message": "One key-value pair per line"
+  },
+  "timing_settings": {
+    "message": "Timing Settings"
+  },
+  "cron_expression": {
+    "message": "Cron Expression"
+  },
+  "notification_preview": {
+    "message": "Notification Preview"
+  },
+  "template_name": {
+    "message": "Template Name"
+  },
+  "template_description": {
+    "message": "Template Description"
+  },
+  "notification_config": {
+    "message": "Notification Configuration"
+  },
+  "notification_type": {
+    "message": "Notification Type"
+  },
+  "icon_path": {
+    "message": "Icon Path"
+  },
+  "title_template": {
+    "message": "Title Template"
+  },
+  "content_template": {
+    "message": "Content Template"
+  },
+  "context_message": {
+    "message": "Context Message Template"
+  },
+  "priority": {
+    "message": "Priority"
+  },
+  "require_interaction": {
+    "message": "Require user interaction to close"
+  },
+  "show_buttons": {
+    "message": "Show buttons"
+  },
+  "silent_notification": {
+    "message": "Silent notification"
+  },
+  "button_config": {
+    "message": "Button Configuration"
+  },
+  "button1_title": {
+    "message": "Button 1 Title"
+  },
+  "button2_title": {
+    "message": "Button 2 Title"
+  },
+  "placeholder_hints": {
+    "message": "Placeholder Information"
+  },
+  "detected_placeholders": {
+    "message": "Detected placeholders:"
+  },
+  "auto_fill": {
+    "message": "Auto fill"
+  },
+  "enabled": {
+    "message": "Enabled"
+  },
+  "disabled": {
+    "message": "Disabled"
+  },
+  "paused": {
+    "message": "Paused"
+  },
+  "next_time": {
+    "message": "Next"
+  },
+  "every_minutes": {
+    "message": "Every {{minutes}} minutes"
+  },
+  "every_hours": {
+    "message": "Every {{hours}} hours"
+  },
+  "complete": {
+    "message": "Complete"
+  },
+  "snooze": {
+    "message": "Snooze"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  }
+} 

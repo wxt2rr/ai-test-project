@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10001000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000002 /* AppDelegate.swift */; };
+		10001000000000000000003 /* MainCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000004 /* MainCoordinator.swift */; };
+		10001000000000000000005 /* InputMethodMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000006 /* InputMethodMonitor.swift */; };
+		10001000000000000000007 /* InputActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000008 /* InputActivityMonitor.swift */; };
+		10001000000000000000009 /* CursorTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1000100000000000000000A /* CursorTracker.swift */; };
+		1000100000000000000000B /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1000100000000000000000C /* HotkeyManager.swift */; };
+		1000100000000000000000D /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1000100000000000000000E /* PermissionManager.swift */; };
+		1000100000000000000000F /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000010 /* PreferencesManager.swift */; };
+		10001000000000000000011 /* StatusBarManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000012 /* StatusBarManager.swift */; };
+		10001000000000000000013 /* InputModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000014 /* InputModels.swift */; };
+		10001000000000000000015 /* FloatingIndicatorWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000016 /* FloatingIndicatorWindow.swift */; };
+		10001000000000000000017 /* FloatingIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000018 /* FloatingIndicatorView.swift */; };
+		10001000000000000000019 /* PreferencesWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1000100000000000000001A /* PreferencesWindowController.swift */; };
+		1000100000000000000003D /* StatusMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1000100000000000000003E /* StatusMenuController.swift */; };
+		1000100000000000000001B /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1000100000000000000001C /* Carbon.framework */; };
+		1000100000000000000001D /* ApplicationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1000100000000000000001E /* ApplicationServices.framework */; };
+		1000100000000000000001F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 10001000000000000000020 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10001000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		10001000000000000000004 /* MainCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainCoordinator.swift; sourceTree = "<group>"; };
+		10001000000000000000006 /* InputMethodMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputMethodMonitor.swift; sourceTree = "<group>"; };
+		10001000000000000000008 /* InputActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputActivityMonitor.swift; sourceTree = "<group>"; };
+		1000100000000000000000A /* CursorTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorTracker.swift; sourceTree = "<group>"; };
+		1000100000000000000000C /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		1000100000000000000000E /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		10001000000000000000010 /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
+		10001000000000000000012 /* StatusBarManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarManager.swift; sourceTree = "<group>"; };
+		10001000000000000000014 /* InputModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputModels.swift; sourceTree = "<group>"; };
+		10001000000000000000016 /* FloatingIndicatorWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingIndicatorWindow.swift; sourceTree = "<group>"; };
+		10001000000000000000018 /* FloatingIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingIndicatorView.swift; sourceTree = "<group>"; };
+		1000100000000000000001A /* PreferencesWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesWindowController.swift; sourceTree = "<group>"; };
+		1000100000000000000003E /* StatusMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenuController.swift; sourceTree = "<group>"; };
+		1000100000000000000001C /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		1000100000000000000001E /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
+		10001000000000000000020 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		10001000000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		10001000000000000000022 /* InputIndicatorApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InputIndicatorApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		10001000000000000000023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1000100000000000000001B /* Carbon.framework in Frameworks */,
+				1000100000000000000001D /* ApplicationServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		10001000000000000000024 = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000025 /* InputIndicatorApp */,
+				10001000000000000000026 /* Products */,
+				10001000000000000000027 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		10001000000000000000025 /* InputIndicatorApp */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000002 /* AppDelegate.swift */,
+				10001000000000000000028 /* Core */,
+				10001000000000000000029 /* Models */,
+				1000100000000000000002A /* UI */,
+				1000100000000000000002B /* Resources */,
+				1000100000000000000002C /* Utils */,
+				10001000000000000000021 /* Info.plist */,
+			);
+			path = InputIndicatorApp;
+			sourceTree = "<group>";
+		};
+		10001000000000000000026 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000022 /* InputIndicatorApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		10001000000000000000027 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1000100000000000000001C /* Carbon.framework */,
+				1000100000000000000001E /* ApplicationServices.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		10001000000000000000028 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000004 /* MainCoordinator.swift */,
+				10001000000000000000006 /* InputMethodMonitor.swift */,
+				10001000000000000000008 /* InputActivityMonitor.swift */,
+				1000100000000000000000A /* CursorTracker.swift */,
+				1000100000000000000000C /* HotkeyManager.swift */,
+				1000100000000000000000E /* PermissionManager.swift */,
+				10001000000000000000010 /* PreferencesManager.swift */,
+				10001000000000000000012 /* StatusBarManager.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		10001000000000000000029 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000014 /* InputModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1000100000000000000002A /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000016 /* FloatingIndicatorWindow.swift */,
+				10001000000000000000018 /* FloatingIndicatorView.swift */,
+				1000100000000000000001A /* PreferencesWindowController.swift */,
+				1000100000000000000003E /* StatusMenuController.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		1000100000000000000002B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				10001000000000000000020 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1000100000000000000002C /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1000100000000000000002D /* InputIndicatorApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1000100000000000000002E /* Build configuration list for PBXNativeTarget "InputIndicatorApp" */;
+			buildPhases = (
+				1000100000000000000002F /* Sources */,
+				10001000000000000000023 /* Frameworks */,
+				10001000000000000000030 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = InputIndicatorApp;
+			productName = InputIndicatorApp;
+			productReference = 10001000000000000000022 /* InputIndicatorApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		10001000000000000000031 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					1000100000000000000002D = {
+						CreatedOnToolsVersion = 15.0;
+						LastSwiftMigration = 1500;
+					};
+				};
+			};
+			buildConfigurationList = 10001000000000000000032 /* Build configuration list for PBXProject "InputIndicatorApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 10001000000000000000024;
+			productRefGroup = 10001000000000000000026 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1000100000000000000002D /* InputIndicatorApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10001000000000000000030 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1000100000000000000001F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1000100000000000000002F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10001000000000000000001 /* AppDelegate.swift in Sources */,
+				10001000000000000000003 /* MainCoordinator.swift in Sources */,
+				10001000000000000000005 /* InputMethodMonitor.swift in Sources */,
+				10001000000000000000007 /* InputActivityMonitor.swift in Sources */,
+				10001000000000000000009 /* CursorTracker.swift in Sources */,
+				1000100000000000000000B /* HotkeyManager.swift in Sources */,
+				1000100000000000000000D /* PermissionManager.swift in Sources */,
+				1000100000000000000000F /* PreferencesManager.swift in Sources */,
+				10001000000000000000011 /* StatusBarManager.swift in Sources */,
+				10001000000000000000013 /* InputModels.swift in Sources */,
+				10001000000000000000015 /* FloatingIndicatorWindow.swift in Sources */,
+				10001000000000000000017 /* FloatingIndicatorView.swift in Sources */,
+				10001000000000000000019 /* PreferencesWindowController.swift in Sources */,
+				1000100000000000000003D /* StatusMenuController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		10001000000000000000033 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		10001000000000000000034 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		10001000000000000000035 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InputIndicatorApp/InputIndicatorApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InputIndicatorApp/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moderntools.inputindicator;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		10001000000000000000036 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = InputIndicatorApp/InputIndicatorApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InputIndicatorApp/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.moderntools.inputindicator;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1000100000000000000002E /* Build configuration list for PBXNativeTarget "InputIndicatorApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10001000000000000000035 /* Debug */,
+				10001000000000000000036 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10001000000000000000032 /* Build configuration list for PBXProject "InputIndicatorApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10001000000000000000033 /* Debug */,
+				10001000000000000000034 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 10001000000000000000031 /* Project object */;
+}

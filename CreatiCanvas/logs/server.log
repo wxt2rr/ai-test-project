@@ -1,0 +1,130 @@
+
+> creati-canvas@0.1.0 dev
+> next dev
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/wangxt/myspace/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * /Users/wangxt/myspace/CreatiCanvas/package-lock.json
+
+   ▲ Next.js 15.5.2
+   - Local:        http://localhost:3000
+   - Network:      http://172.16.1.133:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.4s (4383 modules)
+ GET / 200 in 3738ms
+ ✓ Compiled in 265ms (2150 modules)
+ GET / 200 in 74ms
+ ✓ Compiled in 632ms (4369 modules)
+ ✓ Compiled in 280ms (4369 modules)
+ ✓ Compiled in 375ms (4369 modules)
+ ✓ Compiled in 402ms (4383 modules)
+ GET / 200 in 81ms
+ ✓ Compiled in 631ms (4383 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 513ms (4383 modules)
+ GET / 200 in 35ms
+ ✓ Compiled in 429ms (4383 modules)
+ GET / 200 in 34ms
+ ✓ Compiled in 433ms (4383 modules)
+ GET / 200 in 34ms
+ ✓ Compiled in 612ms (4383 modules)
+ GET / 200 in 36ms
+ ✓ Compiled in 488ms (4383 modules)
+ GET / 200 in 33ms
+ ✓ Compiled in 462ms (4383 modules)
+ GET / 200 in 37ms
+ ✓ Compiled in 473ms (4383 modules)
+ GET / 200 in 35ms
+ ✓ Compiled in 318ms (4369 modules)
+ ✓ Compiled in 450ms (4369 modules)
+ ✓ Compiled in 423ms (4383 modules)
+ GET / 200 in 52ms
+ GET / 200 in 236ms
+ ✓ Compiled in 761ms (4383 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 440ms (4383 modules)
+ GET / 200 in 33ms
+ ✓ Compiled in 430ms (4369 modules)
+ ✓ Compiled in 323ms (4369 modules)
+ ✓ Compiled in 311ms (4369 modules)
+ ✓ Compiled in 415ms (4369 modules)
+ ✓ Compiled in 431ms (4369 modules)
+ GET / 200 in 184ms
+ ✓ Compiled in 580ms (4383 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 473ms (4383 modules)
+ GET / 200 in 31ms
+ GET / 200 in 155ms
+ GET / 200 in 75ms
+ ✓ Compiled in 642ms (4369 modules)
+ ✓ Compiled in 262ms (4369 modules)
+ ✓ Compiled in 348ms (4369 modules)
+ ✓ Compiled in 510ms (4383 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 414ms (4369 modules)
+ ✓ Compiled in 327ms (4369 modules)
+ ✓ Compiled in 319ms (4369 modules)
+ ✓ Compiled in 311ms (4371 modules)
+ ✓ Compiled in 569ms (4371 modules)
+ ✓ Compiled in 1200ms (4383 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 503ms (4369 modules)
+ ✓ Compiled in 593ms (4369 modules)
+ ✓ Compiled in 776ms (4383 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 510ms (4369 modules)
+ ✓ Compiled in 383ms (4369 modules)
+ ✓ Compiled in 351ms (4369 modules)
+ ✓ Compiled in 409ms (4369 modules)
+ ✓ Compiled in 843ms (4369 modules)
+ GET / 200 in 246ms
+ ⨯ ./src/services/aiService.ts
+Module parse failed: Identifier 'content' has already been declared (553:22)
+|                 }
+|                 const data = await response.json();
+>                 const content = ((_data_choices = data.choices) === null || _data_choices === void 0 ? void 0 : (_data_choices_ = _data_choices[0]) === null || _data_choices_ === void 0 ? void 0 : (_data_choices__message = _data_choices_.message) === null || _data_choices__message === void 0 ? void 0 : _data_choices__message.content) || '';
+|                 // 尝试提取base64图片数据
+|                 const base64Pattern = /data:image\/[^;]+;base64,([A-Za-z0-9+/=]+)/g;
+
+Import trace for requested module:
+./src/services/aiService.ts
+./src/components/Chat/ChatPanel.tsx
+./src/app/page.tsx
+ ✓ Compiled in 338ms (4369 modules)
+ ✓ Compiled in 601ms (4369 modules)
+ ✓ Compiled in 380ms (4369 modules)
+ ✓ Compiled in 268ms (4369 modules)
+ ✓ Compiled in 317ms (4369 modules)
+ ✓ Compiled in 458ms (4369 modules)
+ GET / 200 in 179ms
+ ✓ Compiled in 801ms (4383 modules)
+ GET / 200 in 57ms
+ ✓ Compiled in 296ms (4369 modules)
+ ✓ Compiled in 362ms (4369 modules)
+ ✓ Compiled in 525ms (4383 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 399ms (4383 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 579ms (4383 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 491ms (4383 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 459ms (4383 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 562ms (4383 modules)
+ GET / 200 in 35ms
+ GET / 200 in 143ms
+ GET / 200 in 115ms
+ GET / 200 in 64ms
+ GET / 200 in 127ms
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 11.5.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.5.2
+npm notice To update run: npm install -g npm@11.5.2
+npm notice

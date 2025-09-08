@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    
+    --primary: 84 96% 68%;
+    --primary-light: 84 95% 93%;
+    --primary-foreground: 0 0% 20%;
+    
+    --secondary: 60 100% 50%;
+    --secondary-foreground: 220 13% 28%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 84 95% 93%;
+    --accent-foreground: 84 96% 68%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    
+    --radius: 0.75rem;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(233, 255, 233, 0.4) 100%);
+  }
+  
+  .btn-primary {
+    @apply bg-[#b9fb62] hover:bg-[#a5e450] text-gray-800 font-medium rounded-full px-6 py-2.5 transition-all;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-800 font-medium rounded-full px-6 py-2.5 border border-gray-200 transition-all;
+  }
+  
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+  
+  .heading-xl {
+    @apply text-4xl md:text-5xl font-bold tracking-tight;
+  }
+  
+  .heading-lg {
+    @apply text-3xl md:text-4xl font-bold;
+  }
+  
+  .heading-md {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+  
+  .paragraph {
+    @apply text-base md:text-lg text-gray-600;
+  }
+  
+  .feature-card {
+    @apply p-6 rounded-2xl bg-white shadow-sm border border-gray-100;
+  }
+  
+  .feature-icon {
+    @apply w-12 h-12 rounded-full bg-[#ebffd1] flex items-center justify-center text-[#b9fb62] mb-4;
+  }
+}
+
+/* 自定义动画 */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* 滚动行为 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 提高图片显示质量 */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+} 

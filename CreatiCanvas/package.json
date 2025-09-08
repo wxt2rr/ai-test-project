@@ -1,0 +1,40 @@
+{
+  "name": "creati-canvas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "server": "./scripts/server.sh",
+    "server:start": "./scripts/server.sh start",
+    "server:stop": "./scripts/server.sh stop",
+    "server:restart": "./scripts/server.sh restart",
+    "server:status": "./scripts/server.sh status",
+    "server:logs": "./scripts/server.sh logs",
+    "server:cleanup": "./scripts/server.sh cleanup"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.0",
+    "@headlessui/react": "^2.2.7",
+    "@heroicons/react": "^2.2.0",
+    "@hugeicons/react": "^1.0.5",
+    "autoprefixer": "^10.4.21",
+    "axios": "^1.6.0",
+    "next": "15.5.2",
+    "react": "^18",
+    "react-dom": "^18",
+    "zustand": "^4.5.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "15.5.2",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

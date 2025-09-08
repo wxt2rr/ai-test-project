@@ -1,0 +1,149 @@
+{
+  "extension_name": {
+    "message": "HealthVibe"
+  },
+  "extension_description": {
+    "message": "个人定时提醒助手，支持自定义通知样式"
+  },
+  "app_title": {
+    "message": "让提醒成为习惯"
+  },
+  "my_reminders": {
+    "message": "我的提醒"
+  },
+  "new_reminder": {
+    "message": "新建提醒"
+  },
+  "edit_reminder": {
+    "message": "编辑提醒"
+  },
+  "template_management": {
+    "message": "模板管理"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "preview": {
+    "message": "预览"
+  },
+  "test_notification": {
+    "message": "测试通知"
+  },
+  "preview_execution_time": {
+    "message": "预览执行时间"
+  },
+  "select_template": {
+    "message": "选择通知模板"
+  },
+  "placeholder_config": {
+    "message": "占位符配置"
+  },
+  "placeholder_format_hint": {
+    "message": "输入格式: {{占位符}}=值"
+  },
+  "placeholder_format_desc": {
+    "message": "每行一个键值对，支持中文"
+  },
+  "timing_settings": {
+    "message": "定时设置"
+  },
+  "cron_expression": {
+    "message": "Cron表达式"
+  },
+  "notification_preview": {
+    "message": "通知预览"
+  },
+  "template_name": {
+    "message": "模板名称"
+  },
+  "template_description": {
+    "message": "模板描述"
+  },
+  "notification_config": {
+    "message": "通知配置"
+  },
+  "notification_type": {
+    "message": "通知类型"
+  },
+  "icon_path": {
+    "message": "图标路径"
+  },
+  "title_template": {
+    "message": "标题模板"
+  },
+  "content_template": {
+    "message": "内容模板"
+  },
+  "context_message": {
+    "message": "附加信息模板"
+  },
+  "priority": {
+    "message": "优先级"
+  },
+  "require_interaction": {
+    "message": "需要用户交互才关闭"
+  },
+  "show_buttons": {
+    "message": "显示按钮"
+  },
+  "silent_notification": {
+    "message": "静音通知"
+  },
+  "button_config": {
+    "message": "按钮配置"
+  },
+  "button1_title": {
+    "message": "按钮1标题"
+  },
+  "button2_title": {
+    "message": "按钮2标题"
+  },
+  "placeholder_hints": {
+    "message": "占位符说明"
+  },
+  "detected_placeholders": {
+    "message": "检测到的占位符:"
+  },
+  "auto_fill": {
+    "message": "自动填充"
+  },
+  "enabled": {
+    "message": "已开启"
+  },
+  "disabled": {
+    "message": "已关闭"
+  },
+  "paused": {
+    "message": "已暂停"
+  },
+  "next_time": {
+    "message": "下次"
+  },
+  "every_minutes": {
+    "message": "每{{minutes}}分钟"
+  },
+  "every_hours": {
+    "message": "每{{hours}}小时"
+  },
+  "complete": {
+    "message": "完成"
+  },
+  "snooze": {
+    "message": "稍后"
+  },
+  "dismiss": {
+    "message": "忽略"
+  }
+} 

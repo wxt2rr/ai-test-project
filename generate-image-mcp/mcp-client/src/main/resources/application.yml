@@ -1,0 +1,8 @@
+spring:
+  ai:
+    mcp:
+      client:
+        stdio:
+        # ??MCP???????
+        servers-configuration: classpath:/mcp-servers-config.json
+  mandatory-file-encoding: UTF-8

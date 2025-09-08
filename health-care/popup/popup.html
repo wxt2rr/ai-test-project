@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthVibe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div id="loading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- 主容器 -->
+  <div id="app" class="app-container">
+    <!-- 头部 -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title" data-i18n="extension_name">HealthVibe</h1>
+        <p class="app-subtitle" data-i18n="app_title">让提醒成为习惯</p>
+      </div>
+      <div class="header-actions">
+        <button id="settingsBtn" class="icon-btn" title="设置">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 统计卡片 -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalReminders">0</div>
+          <div class="stat-label">总提醒</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="enabledReminders">0</div>
+          <div class="stat-label">已启用</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="nextReminder">--</div>
+          <div class="stat-label">下次提醒</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="quick-actions">
+      <button id="newReminderBtn" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span data-i18n="new_reminder">新建提醒</span>
+      </button>
+      <button id="templateManagementBtn" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14,2 14,8 20,8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10,9 9,9 8,9"></polyline>
+        </svg>
+        <span data-i18n="template_management">模板管理</span>
+      </button>
+    </div>
+
+    <!-- 提醒列表 -->
+    <div class="reminders-section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="my_reminders">我的提醒</h2>
+        <div class="section-actions">
+          <button id="searchBtn" class="icon-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <button id="filterBtn" class="icon-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 搜索框 -->
+      <div id="searchBox" class="search-box hidden">
+        <input type="text" id="searchInput" placeholder="搜索提醒..." class="search-input">
+        <button id="clearSearchBtn" class="icon-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 过滤选项 -->
+      <div id="filterOptions" class="filter-options hidden">
+        <div class="filter-group">
+          <label class="filter-label">状态</label>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="enabled">已启用</button>
+            <button class="filter-btn" data-filter="disabled">已禁用</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">类型</label>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all-types">全部</button>
+            <button class="filter-btn" data-filter="cron">Cron</button>
+            <button class="filter-btn" data-filter="interval">间隔</button>
+            <button class="filter-btn" data-filter="daily">每日</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 提醒列表容器 -->
+      <div id="remindersList" class="reminders-list">
+        <!-- 空状态 -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12,6 12,12 16,14"></polyline>
+            </svg>
+          </div>
+          <h3 class="empty-title">暂无提醒</h3>
+          <p class="empty-description">点击"新建提醒"开始创建你的第一个提醒</p>
+          <button class="btn btn-primary" onclick="document.getElementById('newReminderBtn').click()">
+            新建提醒
+          </button>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="loadingState" class="loading-state hidden">
+          <div class="loading-spinner"></div>
+          <p>加载中...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部操作 -->
+    <div class="bottom-actions">
+      <button id="testNotificationBtn" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span>测试通知</span>
+      </button>
+      <button id="exportBtn" class="icon-btn" title="导出数据">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7,10 12,15 17,10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 提醒卡片模板 -->
+  <template id="reminderCardTemplate">
+    <div class="reminder-card" data-reminder-id="">
+      <div class="reminder-header">
+        <div class="reminder-status">
+          <div class="status-indicator"></div>
+          <span class="status-text"></span>
+        </div>
+        <div class="reminder-actions">
+          <button class="icon-btn toggle-btn" title="启用/禁用">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 12l2 2 4-4"></path>
+            </svg>
+          </button>
+          <button class="icon-btn edit-btn" title="编辑">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn delete-btn" title="删除">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3,6 5,6 21,6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="reminder-content">
+        <h3 class="reminder-title"></h3>
+        <p class="reminder-description"></p>
+        <div class="reminder-timing">
+          <span class="timing-type"></span>
+          <span class="timing-value"></span>
+        </div>
+        <div class="reminder-template">
+          <span class="template-name"></span>
+        </div>
+      </div>
+      <div class="reminder-footer">
+        <span class="reminder-next">下次: <span class="next-time"></span></span>
+        <span class="reminder-updated">更新: <span class="updated-time"></span></span>
+      </div>
+    </div>
+  </template>
+
+  <!-- 加载脚本 -->
+  <script src="../utils/i18n.js"></script>
+  <script src="../utils/template-manager.js"></script>
+  <script src="../utils/placeholder-parser.js"></script>
+  <script src="../utils/reminder-manager.js"></script>
+  <script src="../utils/cron-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html> 

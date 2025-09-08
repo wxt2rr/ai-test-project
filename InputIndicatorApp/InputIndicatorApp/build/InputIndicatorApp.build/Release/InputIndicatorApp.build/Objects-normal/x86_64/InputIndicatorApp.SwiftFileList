@@ -1,0 +1,15 @@
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/AppDelegate.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/MainCoordinator.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputMethodMonitor.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputActivityMonitor.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/CursorTracker.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/HotkeyManager.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PermissionManager.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PreferencesManager.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/StatusBarManager.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Models/InputModels.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorWindow.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorView.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/PreferencesWindowController.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/StatusMenuController.swift
+/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/DerivedSources/GeneratedAssetSymbols.swift

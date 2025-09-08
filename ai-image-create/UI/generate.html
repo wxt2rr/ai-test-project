@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI创作平台 - 图像生成</title>
+  <meta name="description" content="AI创作平台让您轻松将文字创意转化为精美图像">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f8fef0',
+              100: '#f0fde0',
+              200: '#e2fcc2',
+              300: '#d2fa9e',
+              400: '#c5f87c',
+              500: '#b9fb62',
+              600: '#a2e755',
+              700: '#8bcc47',
+              800: '#70a53a',
+              900: '#528430',
+            },
+            dark: {
+              100: '#313131',
+              200: '#282828',
+              300: '#222222',
+              400: '#1e1e1e',
+              500: '#181818',
+              600: '#141414',
+              700: '#121212',
+              800: '#0e0e0e',
+              900: '#0a0a0a',
+            },
+            purple: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #1e1e1e;
+      color: #ffffff;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a2e755, #d2fa9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    /* 卡片风格 */
+    .card {
+      background-color: #2d2d2d;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: all 250ms ease;
+    }
+    
+    /* 主按钮风格 */
+    .btn-primary {
+      background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+      color: white;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+    }
+    
+    .input-field::placeholder {
+      color: rgba(229, 231, 235, 0.5);
+    }
+
+    /* 搜索框 */
+    .search-field {
+      width: 100%;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      border-radius: 0.375rem;
+      border: none;
+      font-size: 0.875rem;
+      background-color: #313131;
+      color: #ffffff;
+    }
+    
+    .search-field:focus {
+      outline: none;
+      background-color: #3a3a3a;
+    }
+    
+    .header {
+      background-color: #1e1e1e;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 60px;
+    }
+    
+    .side-panel {
+      background-color: #1e1e1e;
+      position: fixed;
+      top: 60px;
+      bottom: 0;
+      left: 0;
+      width: 260px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 40;
+      overflow-y: auto;
+    }
+    
+    .history-panel {
+      background-color: #1e1e1e;
+      position: fixed;
+      top: 60px;
+      bottom: 0;
+      right: 0;
+      width: 260px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 40;
+      overflow-y: auto;
+    }
+    
+    .content-area {
+      margin: 60px 260px 0 260px;
+      padding: 1.5rem;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* 图片预览区域 */
+    .image-preview {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #282828;
+      border-radius: 0.375rem;
+      overflow: hidden;
+      position: relative;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .image-preview-message {
+      text-align: center;
+      color: rgba(229, 231, 235, 0.6);
+      font-size: 0.875rem;
+    }
+    
+    /* 风格标签 */
+    .style-tag {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: all 200ms ease;
+      cursor: pointer;
+    }
+    
+    .style-tag:hover, .style-tag.active {
+      background-color: #8b5cf6;
+      color: white;
+    }
+    
+    /* 工具栏按钮 */
+    .tool-button {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.375rem;
+      color: rgba(229, 231, 235, 0.6);
+      background-color: transparent;
+      transition: all 200ms ease;
+      cursor: pointer;
+    }
+    
+    .tool-button:hover, .tool-button.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    
+    /* 历史记录项 */
+    .history-item {
+      padding: 0.75rem 1rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+    
+    .history-item:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .history-item.active {
+      background-color: rgba(139, 92, 246, 0.1);
+      border-left: 3px solid #8b5cf6;
+    }
+    
+    /* 切换按钮组 */
+    .toggle-group {
+      background-color: #282828;
+      border-radius: 0.375rem;
+      display: inline-flex;
+      padding: 0.25rem;
+    }
+    
+    .toggle-option {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+    
+    .toggle-option.active {
+      background-color: #3a3a3a;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航条 -->
+  <header class="header flex items-center px-4">
+    <div class="flex items-center">
+      <div class="mr-3 flex items-center">
+        <span class="text-purple-600 text-xl font-semibold mr-1">AI</span>
+        <span class="text-white text-lg font-medium">创作平台</span>
+      </div>
+      
+      <!-- 搜索框 -->
+      <div class="relative ml-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="search" placeholder="搜索创作记录..." class="search-field w-72">
+      </div>
+    </div>
+    
+    <div class="ml-auto flex items-center space-x-3">
+      <a href="#" class="flex items-center text-gray-300 hover:text-white">
+        <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center">
+          <span class="text-sm font-medium">用户</span>
+        </div>
+      </a>
+      <a href="#" class="text-sm font-medium bg-purple-600 text-white px-3 py-1.5 rounded-md hover:bg-purple-700">升级PRO</a>
+    </div>
+  </header>
+
+  <!-- 左侧工具面板 -->
+  <div class="side-panel p-4">
+    <div class="border border-gray-700 rounded-lg p-4 mb-6">
+      <div class="flex flex-col space-y-4 items-center">
+        <div class="text-center mb-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <p class="text-gray-300 text-sm mb-1">拖拽文件至此或点击上传</p>
+          <p class="text-gray-500 text-xs">支持 PNG、JPG 格式</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-3">提示词编辑器</h3>
+      <textarea class="input-field h-36 mb-3" placeholder="在此输入提示词..."></textarea>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-3">风格预设</h3>
+      <div class="relative">
+        <button id="style-selector-btn" class="input-field flex items-center justify-between w-full">
+          <span id="selected-style-text">无风格</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-3">模型选择</h3>
+      <select class="input-field">
+        <option value="gpt4v">GPT4-V (高速)</option>
+        <option value="dalle3">DALL-E 3 (艺术性)</option>
+        <option value="midjourney">Midjourney (精细)</option>
+      </select>
+    </div>
+
+    <div class="mb-6">
+      <h3 class="text-sm font-medium text-gray-400 mb-3">画布设置</h3>
+      <div class="grid grid-cols-4 gap-2 mb-4">
+        <div class="bg-dark-200 p-2 rounded-md flex items-center justify-center cursor-pointer">
+          <span class="text-xs text-white">1:1</span>
+        </div>
+        <div class="bg-dark-200 p-2 rounded-md flex items-center justify-center cursor-pointer">
+          <span class="text-xs text-white">2:3</span>
+        </div>
+        <div class="bg-dark-200 p-2 rounded-md flex items-center justify-center cursor-pointer">
+          <span class="text-xs text-white">3:2</span>
+        </div>
+        <div class="bg-dark-200 p-2 rounded-md flex items-center justify-center cursor-pointer">
+          <span class="text-xs text-white">16:9</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary w-full py-3 text-base">
+      开始生成
+    </button>
+  </div>
+
+  <!-- 风格选择弹框 -->
+  <div id="style-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="bg-dark-300 rounded-lg w-11/12 max-w-3xl max-h-[90vh] overflow-y-auto">
+      <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+        <h3 class="text-lg font-medium text-white">选择风格</h3>
+        <button id="close-style-modal" class="text-gray-400 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <!-- 空风格选项 -->
+          <div class="style-card cursor-pointer" data-style="none">
+            <div class="bg-dark-200 aspect-square rounded-lg flex items-center justify-center mb-2">
+              <span class="text-gray-400">无</span>
+            </div>
+            <p class="text-sm text-center text-gray-300">无风格</p>
+          </div>
+          
+          <!-- 吉卜力风格 -->
+          <div class="style-card cursor-pointer" data-style="ghibli">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1634574103149-d2da4361699a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="吉卜力风格" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">吉卜力</p>
+          </div>
+          
+          <!-- 3D效果 -->
+          <div class="style-card cursor-pointer" data-style="3d">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1633340340474-abd11badb5fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="3D效果" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">3D效果</p>
+          </div>
+          
+          <!-- 写实风格 -->
+          <div class="style-card cursor-pointer" data-style="realistic">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1558244661-d248897f7bc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="写实风格" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">写实风格</p>
+          </div>
+
+          <!-- 水彩画 -->
+          <div class="style-card cursor-pointer" data-style="watercolor">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1580196969807-cc6de06c05be?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="水彩画" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">水彩画</p>
+          </div>
+
+          <!-- 油画 -->
+          <div class="style-card cursor-pointer" data-style="oil">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1579541671172-43429ce17aca?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="油画" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">油画</p>
+          </div>
+
+          <!-- 赛博朋克 -->
+          <div class="style-card cursor-pointer" data-style="cyberpunk">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="赛博朋克" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">赛博朋克</p>
+          </div>
+
+          <!-- 霓虹风格 -->
+          <div class="style-card cursor-pointer" data-style="neon">
+            <div class="bg-dark-200 aspect-square rounded-lg overflow-hidden mb-2">
+              <img src="https://images.unsplash.com/photo-1569878766010-17bff0a1bce1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="霓虹风格" class="w-full h-full object-cover">
+            </div>
+            <p class="text-sm text-center text-gray-300">霓虹风格</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧历史记录面板 -->
+  <div class="history-panel p-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-sm font-medium text-white">历史记录</h3>
+      <div class="bg-dark-100 text-xs text-gray-400 py-1 px-2 rounded">
+        70% 已用
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <div class="bg-dark-300 rounded-lg overflow-hidden">
+        <div class="p-1">
+          <img src="https://images.unsplash.com/photo-1526315764595-1fdfdf79d8d3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&q=80" alt="生成图像" class="w-full h-44 object-cover rounded-md">
+        </div>
+        <div class="p-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-300">创作 #1</span>
+            <span class="text-xs text-gray-500">3分钟前</span>
+          </div>
+          <div class="flex mt-2 space-x-2">
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-dark-300 rounded-lg overflow-hidden">
+        <div class="p-1">
+          <img src="https://images.unsplash.com/photo-1655635643532-fa9ba2648cfc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&q=80" alt="生成图像" class="w-full h-44 object-cover rounded-md">
+        </div>
+        <div class="p-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-300">创作 #2</span>
+            <span class="text-xs text-gray-500">3分钟前</span>
+          </div>
+          <div class="flex mt-2 space-x-2">
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-dark-300 rounded-lg overflow-hidden">
+        <div class="p-1">
+          <img src="https://images.unsplash.com/photo-1673079898695-5e11049568c9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=987&q=80" alt="生成图像" class="w-full h-44 object-cover rounded-md">
+        </div>
+        <div class="p-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-gray-300">创作 #3</span>
+            <span class="text-xs text-gray-500">3分钟前</span>
+          </div>
+          <div class="flex mt-2 space-x-2">
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </button>
+            <button class="p-1 rounded hover:bg-dark-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区域 -->
+  <main class="content-area">
+    <!-- 工具栏 -->
+    <div class="w-full flex items-center justify-between mb-4">
+      <div class="flex space-x-3">
+        <div class="flex items-center space-x-2">
+          <button class="tool-button active">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+          </button>
+          <select class="bg-dark-200 text-gray-300 border-0 rounded-md text-sm py-1 px-2">
+            <option>100%</option>
+            <option>75%</option>
+            <option>50%</option>
+            <option>25%</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex space-x-2">
+        <button class="tool-button">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h9m5-4v12m0 0l-4-4m4 4l4-4" />
+          </svg>
+        </button>
+        <button class="tool-button">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 图像预览区域 -->
+    <div class="relative w-full h-full flex items-center justify-center">
+      <div class="bg-dark-300 rounded-lg p-20 w-full">
+        <div class="w-full aspect-square max-w-xl mx-auto">
+          <div class="image-preview flex flex-col items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-gray-500 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <p class="image-preview-message">拖拽图片至此处或从侧边点击上传</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部工具栏 -->
+    <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-4">
+      <button class="tool-button active">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </button>
+      <button class="tool-button">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+        </svg>
+      </button>
+      <button class="tool-button">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      </button>
+      <button class="tool-button">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 风格标签点击处理
+      const styleTags = document.querySelectorAll('.style-tag');
+      styleTags.forEach(tag => {
+        tag.addEventListener('click', function() {
+          styleTags.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      // 工具按钮点击处理
+      const toolButtons = document.querySelectorAll('.tool-button');
+      toolButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // 如果是同组按钮才清除active
+          const buttonGroup = this.closest('.space-x-2, .space-x-3, .space-x-4');
+          if (buttonGroup) {
+            buttonGroup.querySelectorAll('.tool-button').forEach(b => b.classList.remove('active'));
+          }
+          this.classList.add('active');
+        });
+      });
+
+      // 风格选择弹框
+      const styleModal = document.getElementById('style-modal');
+      const styleSelectorBtn = document.getElementById('style-selector-btn');
+      const closeStyleModalBtn = document.getElementById('close-style-modal');
+      const styleCards = document.querySelectorAll('.style-card');
+      const selectedStyleText = document.getElementById('selected-style-text');
+
+      // 打开风格选择弹框
+      styleSelectorBtn.addEventListener('click', function() {
+        styleModal.classList.remove('hidden');
+      });
+
+      // 关闭风格选择弹框
+      closeStyleModalBtn.addEventListener('click', function() {
+        styleModal.classList.add('hidden');
+      });
+
+      // 点击弹框外部关闭弹框
+      styleModal.addEventListener('click', function(e) {
+        if (e.target === styleModal) {
+          styleModal.classList.add('hidden');
+        }
+      });
+
+      // 选择风格
+      styleCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const style = this.getAttribute('data-style');
+          const styleName = this.querySelector('p').textContent;
+          
+          // 更新选中的风格文本
+          selectedStyleText.textContent = styleName;
+          
+          // 关闭弹框
+          styleModal.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板管理 - HealthVibe</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    .template-manager {
+      padding: var(--spacing-lg);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .manager-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .manager-title {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin: 0;
+    }
+
+    .template-sections {
+      display: grid;
+      gap: var(--spacing-xl);
+    }
+
+    .section-title {
+      font-size: var(--font-size-md);
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      margin: 0 0 var(--spacing-md) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .section-badge {
+      background: var(--color-gray-200);
+      color: var(--color-text-muted);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+    }
+
+    .template-grid {
+      display: grid;
+      gap: var(--spacing-md);
+    }
+
+    .template-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .template-card:hover {
+      border-color: var(--color-gray-400);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .template-card.built-in {
+      border-color: var(--color-gray-300);
+    }
+
+    .template-card.custom {
+      border-color: var(--color-border);
+    }
+
+    .template-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .template-info {
+      flex: 1;
+    }
+
+    .template-name {
+      font-size: var(--font-size-md);
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin: 0 0 var(--spacing-xs) 0;
+    }
+
+    .template-type {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      background: var(--color-gray-100);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .template-actions {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .template-description {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-sm);
+      line-height: 1.4;
+    }
+
+    .template-preview {
+      background: var(--color-gray-100);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-sm);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      font-family: monospace;
+      white-space: pre-wrap;
+      max-height: 80px;
+      overflow: hidden;
+    }
+
+    .template-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-sm);
+      padding-top: var(--spacing-sm);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-xl);
+      color: var(--color-text-muted);
+    }
+
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--spacing-md);
+      opacity: 0.5;
+    }
+
+    .template-editor {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+    }
+
+    .editor-title {
+      font-size: var(--font-size-md);
+      font-weight: 500;
+      margin: 0 0 var(--spacing-md) 0;
+      color: var(--color-text-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .notification-config {
+      background: var(--color-gray-100);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .config-section {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .config-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .json-editor {
+      width: 100%;
+      min-height: 120px;
+      font-family: monospace;
+      font-size: var(--font-size-sm);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-sm);
+      background: var(--color-surface);
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="template-manager">
+    <!-- 头部 -->
+    <div class="manager-header">
+      <h2 class="manager-title">通知模板管理</h2>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="importBtn">导入模板</button>
+        <button class="btn btn-primary" id="newTemplateBtn">新建模板</button>
+      </div>
+    </div>
+
+    <!-- 模板列表 -->
+    <div class="template-sections">
+      <!-- 预设模板 -->
+      <div class="built-in-section">
+        <h3 class="section-title">
+          预设模板
+          <span class="section-badge" id="builtInCount">0</span>
+        </h3>
+        <div class="template-grid" id="builtInTemplates">
+          <!-- 预设模板将在这里渲染 -->
+        </div>
+      </div>
+
+      <!-- 自定义模板 -->
+      <div class="custom-section">
+        <h3 class="section-title">
+          自定义模板
+          <span class="section-badge" id="customCount">0</span>
+        </h3>
+        <div class="template-grid" id="customTemplates">
+          <!-- 自定义模板将在这里渲染 -->
+        </div>
+        <div class="empty-state hidden" id="customEmptyState">
+          <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+          </svg>
+          <p>还没有自定义模板</p>
+          <p>点击"新建模板"创建您的第一个模板</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模板编辑器 -->
+    <div class="template-editor hidden" id="templateEditor">
+      <h3 class="editor-title" id="editorTitle">新建模板</h3>
+      
+      <div class="form-group">
+        <div class="form-row">
+          <div>
+            <label class="form-label">模板名称</label>
+            <input type="text" class="form-control" id="templateName" placeholder="输入模板名称">
+          </div>
+          <div>
+            <label class="form-label">通知类型</label>
+            <select class="form-control" id="notificationType">
+              <option value="basic">基础通知</option>
+              <option value="image">图片通知</option>
+              <option value="list">列表通知</option>
+              <option value="progress">进度通知</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">模板描述</label>
+        <textarea class="form-control textarea" id="templateDescription" placeholder="简要描述这个模板的用途"></textarea>
+      </div>
+
+      <div class="notification-config">
+        <div class="config-section">
+          <label class="form-label">通知标题模板</label>
+          <input type="text" class="form-control" id="notificationTitle" placeholder="{{title}} - {{app_name}}">
+        </div>
+
+        <div class="config-section">
+          <label class="form-label">通知内容模板</label>
+          <textarea class="form-control textarea" id="notificationMessage" placeholder="{{content}}{{#context}}\n详情: {{context}}{{/context}}"></textarea>
+        </div>
+
+        <div class="config-section">
+          <label class="form-label">上下文消息 (可选)</label>
+          <input type="text" class="form-control" id="contextMessage" placeholder="{{time}} • {{app_name}}">
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">优先级</label>
+            <select class="form-control" id="priority">
+              <option value="0">普通</option>
+              <option value="1">高</option>
+              <option value="2">最高</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">需要交互</label>
+            <select class="form-control" id="requireInteraction">
+              <option value="false">否</option>
+              <option value="true">是</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <label class="form-label">高级配置 (JSON)</label>
+          <textarea class="json-editor" id="advancedConfig" placeholder='{"buttons": [{"title": "{{action1}}"}, {"title": "{{action2}}"}]}'></textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="editor-footer">
+          <button class="btn btn-outline" id="cancelEditBtn">取消</button>
+          <button class="btn btn-outline" id="previewBtn">预览</button>
+          <button class="btn btn-primary" id="saveTemplateBtn">保存模板</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏的文件输入 -->
+  <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+  <!-- 加载脚本 -->
+  <script src="../utils/i18n.js"></script>
+  <script src="../utils/template-manager.js"></script>
+  <script src="../utils/placeholder-parser.js"></script>
+  <script src="template-manager.js"></script>
+</body>
+</html> 

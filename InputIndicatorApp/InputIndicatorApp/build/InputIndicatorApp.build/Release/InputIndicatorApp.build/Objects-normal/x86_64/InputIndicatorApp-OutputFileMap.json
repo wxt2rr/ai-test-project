@@ -1,0 +1,85 @@
+{
+  "" : {
+    "const-values" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master.swiftconstvalues",
+    "dependencies" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master.d",
+    "diagnostics" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master.dia",
+    "emit-module-dependencies" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master-emit-module.dia",
+    "swift-dependencies" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputIndicatorApp-master.swiftdeps"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/AppDelegate.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/AppDelegate.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/AppDelegate.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/AppDelegate.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/CursorTracker.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/CursorTracker.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/CursorTracker.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/CursorTracker.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/HotkeyManager.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/HotkeyManager.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/HotkeyManager.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/HotkeyManager.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputActivityMonitor.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputActivityMonitor.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputActivityMonitor.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputActivityMonitor.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputMethodMonitor.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputMethodMonitor.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputMethodMonitor.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputMethodMonitor.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/MainCoordinator.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/MainCoordinator.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/MainCoordinator.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/MainCoordinator.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PermissionManager.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PermissionManager.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PermissionManager.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PermissionManager.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PreferencesManager.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesManager.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesManager.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesManager.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/StatusBarManager.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusBarManager.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusBarManager.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusBarManager.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Models/InputModels.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputModels.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputModels.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/InputModels.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorView.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorView.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorView.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorView.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorWindow.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorWindow.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorWindow.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/FloatingIndicatorWindow.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/PreferencesWindowController.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesWindowController.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesWindowController.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/PreferencesWindowController.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/StatusMenuController.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusMenuController.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusMenuController.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/StatusMenuController.o"
+  },
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/Objects-normal/x86_64/GeneratedAssetSymbols.o"
+  }
+}

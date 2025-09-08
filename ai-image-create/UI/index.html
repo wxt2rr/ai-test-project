@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 创想发射台 - 一键将创意转化为精美视觉</title>
+  <meta name="description" content="AI创想发射台让您轻松将文字创意转化为精美图像，适用于电商设计师、数字创作者和AI艺术爱好者">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f8fef0',
+              100: '#f0fde0',
+              200: '#e2fcc2',
+              300: '#d2fa9e',
+              400: '#c5f87c',
+              500: '#b9fb62', /* 新的主色调 */
+              600: '#a2e755',
+              700: '#8bcc47',
+              800: '#70a53a',
+              900: '#528430',
+            },
+            neon: {
+              lime: '#d2fa9e',
+              green: '#b9fb62',
+              yellow: '#e5fd97',
+              pastel: '#f0fde0'
+            },
+            gray: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a2e755, #d2fa9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* 移动端响应式样式 */
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 0 1rem;
+      }
+      
+      h1 {
+        font-size: 2.25rem !important;
+        line-height: 1.2 !important;
+      }
+      
+      .hero-content {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+      }
+    }
+    
+    /* 卡片风格 */
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      transition: all 250ms ease;
+      border: 1px solid rgba(228, 228, 231, 0.8);
+    }
+    
+    .card:hover {
+      box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+    
+    /* 主按钮风格 */
+    .btn-primary {
+      background: linear-gradient(90deg, #b9fb62, #d2fa9e);
+      color: #528430;
+      border-radius: 2rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(185, 251, 98, 0.25);
+    }
+    
+    @media (max-width: 640px) {
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+      }
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #a2e755, #c5f87c);
+      box-shadow: 0 6px 16px rgba(185, 251, 98, 0.35);
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: rgba(185, 251, 98, 0.1);
+      color: #8bcc47;
+      border-radius: 2rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      border: 1px solid rgba(185, 251, 98, 0.2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(185, 251, 98, 0.15);
+      border-color: rgba(185, 251, 98, 0.3);
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 0.8rem;
+      border: 1px solid rgba(228, 228, 231, 0.8);
+      font-size: 0.875rem;
+      transition: all 200ms ease;
+      background: #ffffff;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: rgba(185, 251, 98, 0.5);
+      box-shadow: 0 0 0 3px rgba(185, 251, 98, 0.15);
+    }
+    
+    .input-field::placeholder {
+      color: rgba(229, 231, 235, 0.5);
+    }
+    
+    .header {
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(228, 228, 231, 0.8);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+    }
+    
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 70px;
+      background-color: white;
+      border-right: 1px solid #e5e7eb;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 70px;
+    }
+    
+    .sidebar-item {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #6b7280;
+      transition: all 200ms ease;
+    }
+    
+    .sidebar-item:hover, .sidebar-item.active {
+      background-color: #f3f4f6;
+      color: #6b20dd;
+    }
+    
+    .content-area {
+      margin-left: 70px;
+      padding-top: 70px;
+    }
+    
+    /* Preview wallet */
+    .wallet-card {
+      width: 100%;
+      padding-top: 90%; /* Aspect ratio */
+      position: relative;
+      background-color: #ff9385;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    
+    .wallet-card .wallet-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* 落地页特有样式 */
+    .hero-bg {
+      background: linear-gradient(160deg, #ffffff 60%, rgba(185, 251, 98, 0.08) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(185, 251, 98, 0.15), rgba(213, 252, 159, 0.08));
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+    }
+    
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -5%;
+      left: -5%;
+      width: 250px;
+      height: 250px;
+      background: linear-gradient(135deg, rgba(185, 251, 98, 0.12), rgba(213, 252, 159, 0.05));
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(185, 251, 98, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: #8bcc47;
+    }
+    
+    .benefit-card {
+      padding: 2.5rem;
+      text-align: center;
+      background: white;
+      border-radius: 1.2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      transition: all 300ms ease;
+      border: 1px solid rgba(228, 228, 231, 0.8);
+      height: 100%;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+    }
+    
+    /* 渐变动画效果 */
+    .gradient-animation {
+      background-size: 200% 200%;
+      background-image: linear-gradient(45deg, #a2e755 0%, #b9fb62 25%, #d2fa9e 50%, #b9fb62 75%, #a2e755 100%);
+      animation: gradient 15s ease infinite;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(185, 251, 98, 0.15);
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    
+    .floating {
+      animation: floating 4s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    
+    /* 标签样式 */
+    .feature-tag {
+      background: rgba(185, 251, 98, 0.1);
+      color: #8bcc47;
+      border-radius: 2rem;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(185, 251, 98, 0.1);
+    }
+    
+    /* 特色元素 */
+    .accent-text {
+      color: #8bcc47;
+    }
+    
+    .accent-bg {
+      background-color: #b9fb62;
+      color: white;
+    }
+    
+    /* 斜线装饰元素 */
+    .diagonal-line {
+      position: absolute;
+      width: 100px;
+      height: 2px;
+      background-color: rgba(185, 251, 98, 0.25);
+      transform: rotate(-45deg);
+    }
+    
+    /* Logo样式 */
+    .site-logo {
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航条 -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <!-- 网站Logo -->
+          <div class="site-logo w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-primary-300 flex items-center justify-center text-white overflow-hidden relative mr-2">
+            <span class="font-bold text-lg">AI</span>
+            <div class="absolute w-4 h-4 bg-white/20 rounded-full top-1 left-1"></div>
+          </div>
+          <span class="text-xl font-semibold text-gray-800">Vision<span class="gradient-text font-bold">Create</span></span>
+        </div>
+
+        <!-- 导航菜单 - 桌面端 -->
+        <nav class="hidden lg:flex items-center space-x-6">
+          <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium">核心功能</a>
+          <a href="#benefits" class="text-gray-600 hover:text-primary-600 font-medium">产品优势</a>
+          <a href="#pricing" class="text-gray-600 hover:text-primary-600 font-medium">价格</a>
+          <a href="#testimonials" class="text-gray-600 hover:text-primary-600 font-medium">客户评价</a>
+        </nav>
+
+        <!-- 用户操作按钮 - 桌面端 -->
+        <div class="hidden lg:flex items-center space-x-3">
+          <a href="#" class="font-medium text-gray-600 hover:text-primary-600">登录</a>
+          <a href="#" class="btn-primary">免费试用</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="mobile-menu-button" class="lg:hidden text-gray-500 hover:text-gray-700">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <div id="mobile-menu" class="fixed inset-y-0 right-0 w-64 bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+    <div class="flex flex-col h-full p-5">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center">
+          <div class="site-logo w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-primary-300 flex items-center justify-center text-white overflow-hidden relative">
+            <span class="font-bold text-sm">AI</span>
+          </div>
+          <h3 class="text-lg font-bold text-gray-800 ml-2">AI<span class="gradient-text">创想</span></h3>
+        </div>
+        <button id="close-mobile-menu" class="text-gray-500 hover:text-gray-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="flex-grow">
+        <ul class="space-y-4">
+          <li><a href="#features" class="block py-2 text-gray-700 hover:text-primary-600 transition-colors">核心功能</a></li>
+          <li><a href="#how-it-works" class="block py-2 text-gray-700 hover:text-primary-600 transition-colors">创作流程</a></li>
+          <li><a href="#testimonials" class="block py-2 text-gray-700 hover:text-primary-600 transition-colors">用户评价</a></li>
+          <li><a href="#pricing" class="block py-2 text-gray-700 hover:text-primary-600 transition-colors">价格方案</a></li>
+        </ul>
+      </nav>
+      <div class="mt-6">
+        <a href="#start-creating" class="block w-full py-2 px-4 bg-gradient-to-r from-primary-500 to-primary-300 text-primary-900 font-medium text-center rounded-lg shadow-md hover:from-primary-600 hover:to-primary-400 transition-all">
+          开始创作
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动菜单脚本 -->
+  <script>
+    // 移动菜单处理
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeMobileMenu = document.getElementById('close-mobile-menu');
+      const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+      
+      if (mobileMenuButton && mobileMenu && closeMobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+          mobileMenu.classList.remove('translate-x-full');
+          document.body.classList.add('overflow-hidden');
+        });
+        
+        closeMobileMenu.addEventListener('click', function() {
+          mobileMenu.classList.add('translate-x-full');
+          document.body.classList.remove('overflow-hidden');
+        });
+        
+        // 点击菜单链接后关闭菜单
+        mobileMenuLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+          });
+        });
+      }
+      
+      // 检测滚动以固定头部
+      const header = document.querySelector('header');
+      if (header) {
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 10) {
+            header.classList.add('shadow-sm');
+          } else {
+            header.classList.remove('shadow-sm');
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- 英雄区域 -->
+  <section class="hero-bg pt-16">
+    <div class="app-container hero-content py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div>
+          <span class="inline-block px-4 py-1 bg-primary-50 border border-primary-100 rounded-full text-sm font-medium mb-4 text-gray-700">专为18-28岁数字创作者设计</span>
+          <h1 class="text-4xl md:text-5xl lg:text-5xl font-bold mb-4 leading-tight text-gray-800">
+            <span class="block">AI助力的视觉创作</span>
+            <span class="block">让创意<span class="accent-text">无限绽放</span></span>
+          </h1>
+          <p class="text-lg text-gray-600 mb-6 max-w-lg">
+            从文字到图像，从想法到作品，AI创想帮助电商设计师、内容创作者快速将灵感转化为高质量视觉内容
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <a href="#" class="btn-primary">开始免费试用</a>
+            <a href="#demo" class="btn-secondary flex items-center text-base">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+              观看演示
+            </a>
+          </div>
+          <div class="flex items-center">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+              <img src="https://randomuser.me/api/portraits/women/24.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+              <img src="https://randomuser.me/api/portraits/men/56.jpg" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+            </div>
+            <div class="ml-4">
+              <div class="text-sm font-medium text-gray-700">已有超过2,000+创作者加入</div>
+              <div class="flex items-center text-yellow-400 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span class="ml-1 text-gray-700">4.9/5 满意度</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 右侧展示区 -->
+        <div class="relative">
+          <div class="relative z-10 bg-white rounded-xl shadow-2xl overflow-hidden floating">
+            <div class="p-4 border-b border-gray-100">
+              <div class="flex items-center">
+                <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                <div class="mx-auto text-sm text-gray-500">AI创想平台</div>
+              </div>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-gray-50 to-white">
+              <div class="text-center mb-4">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">输入你的创意描述</h3>
+                <p class="text-sm text-gray-500">让AI帮你将文字转化为惊艳图像</p>
+              </div>
+              
+              <div class="relative mb-3">
+                <input type="text" class="input-field pl-10" placeholder="例如：未来风格的电商产品展示图..." value="未来风格的电商产品展示图，霓虹灯效果" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-3 text-gray-400">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="feature-tag">写实风格</span>
+                <span class="feature-tag">电商展示</span>
+                <span class="feature-tag">霓虹灯效果</span>
+                <span class="feature-tag">未来感</span>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div class="aspect-square rounded-lg bg-gradient-animation"></div>
+                <div class="aspect-square rounded-lg overflow-hidden" style="box-shadow: 0 10px 20px rgba(0,0,0,0.08);">
+                  <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" class="w-full h-full object-cover" alt="AI生成图片示例">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 装饰元素 -->
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary-200 rounded-full opacity-60 blur-xl"></div>
+          <div class="absolute -top-6 -left-6 w-40 h-40 bg-neon-lime/20 rounded-full opacity-50 blur-xl"></div>
+          <div class="diagonal-line absolute top-1/4 -left-12 opacity-80"></div>
+          <div class="diagonal-line absolute bottom-1/4 -right-12 opacity-80"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 品牌标识区 -->
+  <section class="bg-white py-8 border-t border-gray-100">
+    <div class="app-container">
+      <p class="text-center text-gray-500 mb-6">值得<span class="accent-text font-medium">信赖</span>的合作伙伴</p>
+      <div class="flex flex-wrap justify-center items-center gap-10 opacity-70">
+        <img src="https://tailwindui.com/img/logos/tuple-logo-gray-400.svg" class="h-7" alt="合作伙伴">
+        <img src="https://tailwindui.com/img/logos/mirage-logo-gray-400.svg" class="h-7" alt="合作伙伴">
+        <img src="https://tailwindui.com/img/logos/statickit-logo-gray-400.svg" class="h-7" alt="合作伙伴">
+        <img src="https://tailwindui.com/img/logos/transistor-logo-gray-400.svg" class="h-7" alt="合作伙伴">
+        <img src="https://tailwindui.com/img/logos/workcation-logo-gray-400.svg" class="h-7" alt="合作伙伴">
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能区 -->
+  <section id="features" class="py-20 bg-gray-50">
+    <div class="app-container">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium mb-3">核心功能</span>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">一站式AI视觉创作<span class="accent-text">解决方案</span></h2>
+        <p class="text-xl text-gray-600">六大核心功能，满足您所有的创作需求</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 功能卡片1 -->
+        <div class="card p-6 h-full">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M13 8H7"></path>
+              <path d="M17 12H7"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">文生图</h3>
+          <p class="text-gray-600 mb-3">简单输入文字描述，AI即刻生成符合您要求的高质量图像，支持细节调整</p>
+          <a href="#" class="text-primary-600 flex items-center font-medium hover:underline">
+            了解更多
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- 功能卡片2 -->
+        <div class="card p-6 h-full">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">图生图</h3>
+          <p class="text-gray-600 mb-3">上传参考图片，AI进行风格迁移或内容变换，保持原有元素的同时创造全新视觉效果</p>
+          <a href="#" class="text-primary-600 flex items-center font-medium hover:underline">
+            了解更多
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- 功能卡片3 -->
+        <div class="card p-6 h-full">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2 text-gray-800">智能拓展</h3>
+          <p class="text-gray-600 mb-3">一键扩展图像边界，AI智能补全内容，完美无缝，适用于电商产品图和创意内容</p>
+          <a href="#" class="text-primary-600 flex items-center font-medium hover:underline">
+            了解更多
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- 更多功能卡片 -->
+      </div>
+      
+      <div class="text-center mt-10">
+        <a href="#all-features" class="btn-primary">查看全部功能</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户见证区 -->
+  <section class="py-24 bg-white">
+    <div class="app-container">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="inline-block px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm font-medium mb-3">用户反馈</span>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">创作者们的<span class="accent-text">真实体验</span></h2>
+        <p class="text-xl text-gray-600">听听用户如何借助AI创想提升创作效率</p>
+      </div>
+      
+      <!-- 移动端轮播指示器 -->
+      <div class="flex justify-center gap-2 mb-6 md:hidden testimonial-indicators">
+        <button class="w-3 h-3 rounded-full bg-primary-200 testimonial-indicator active" data-index="0"></button>
+        <button class="w-3 h-3 rounded-full bg-gray-200 testimonial-indicator" data-index="1"></button>
+        <button class="w-3 h-3 rounded-full bg-gray-200 testimonial-indicator" data-index="2"></button>
+      </div>
+      
+      <!-- 轮播容器 -->
+      <div class="relative overflow-hidden testimonials-container">
+        <div class="flex transition-transform duration-500 testimonials-slider">
+          <!-- 移动端每次显示一个，桌面端显示多个 -->
+          <div class="min-w-full md:min-w-0 md:w-1/3 px-4 testimonial-slide">
+            <div class="card p-8 h-full">
+              <div class="flex items-center mb-6">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-14 h-14 rounded-full mr-4" alt="用户头像">
+                <div>
+                  <h4 class="font-bold text-gray-800">李小花</h4>
+                  <p class="text-gray-500 text-sm">电商设计师 @ 某知名平台</p>
+                </div>
+              </div>
+              <div class="flex text-yellow-400 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <p class="text-gray-600 mb-6">"AI创想平台让我的工作效率提升了300%。以前需要2小时才能完成的产品图现在30分钟就能搞定，而且质量更高。这是电商设计师必备的创作神器！"</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">2023年10月</span>
+                <span class="inline-block px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-medium">产品图设计</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="min-w-full md:min-w-0 md:w-1/3 px-4 testimonial-slide">
+            <div class="card p-8 h-full">
+              <div class="flex items-center mb-6">
+                <img src="https://randomuser.me/api/portraits/men/54.jpg" class="w-14 h-14 rounded-full mr-4" alt="用户头像">
+                <div>
+                  <h4 class="font-bold text-gray-800">张大伟</h4>
+                  <p class="text-gray-500 text-sm">内容创作者 @ 某知名自媒体</p>
+                </div>
+              </div>
+              <div class="flex text-yellow-400 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <p class="text-gray-600 mb-6">"我的内容创作节奏从此不再受限于图像制作。一句简单的文字描述就能生成令人惊艳的配图，让我的内容在众多平台脱颖而出，涨粉速度快了5倍！"</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">2023年9月</span>
+                <span class="inline-block px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-medium">自媒体内容</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="min-w-full md:min-w-0 md:w-1/3 px-4 testimonial-slide">
+            <div class="card p-8 h-full">
+              <div class="flex items-center mb-6">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-14 h-14 rounded-full mr-4" alt="用户头像">
+                <div>
+                  <h4 class="font-bold text-gray-800">王小美</h4>
+                  <p class="text-gray-500 text-sm">游戏美术设计师 @ 某科技公司</p>
+                </div>
+              </div>
+              <div class="flex text-yellow-400 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="mr-1">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <p class="text-gray-600 mb-6">"作为游戏美术设计师，AI创想平台为我提供了无限的灵感源泉。它不仅能生成概念图，还能帮我快速迭代设计方案，让游戏角色设计更加丰富多样。"</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">2023年11月</span>
+                <span class="inline-block px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-xs font-medium">游戏角色设计</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 桌面端导航按钮 -->
+      <div class="hidden md:flex justify-center mt-12 gap-4">
+        <button class="testimonial-prev p-2 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-600 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <button class="testimonial-next p-2 rounded-full border border-gray-200 hover:bg-gray-50 text-gray-600 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动召唤区块 -->
+  <section class="py-24 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+    <div class="app-container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">准备好释放你的创意潜能了吗？</h2>
+        <p class="text-xl opacity-90 mb-8">立即加入数千名创作者的行列，体验AI驱动的视觉创作革命</p>
+        <a href="#" class="btn-cta inline-block px-8 py-4 bg-white text-primary-600 font-bold rounded-lg text-lg shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse hover:animate-none">
+          免费开始创作
+        </a>
+        <p class="mt-4 opacity-75">无需信用卡 · 14天免费试用 · 随时取消</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="app-container">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <a href="#" class="text-2xl font-bold mb-6 block">AI创想</a>
+          <p class="text-gray-400 mb-6">专为数字创作者打造的AI视觉创作平台</p>
+          <div class="flex gap-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+              </svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16.98 0a6.9 6.9 0 0 1 5.08 1.98A6.94 6.94 0 0 1 24 7.02v9.96c0 2.08-.68 3.87-1.98 5.13A7.14 7.14 0 0 1 16.94 24H7.06a7.06 7.06 0 0 1-5.03-1.89A6.96 6.96 0 0 1 0 16.94V7.02C0 2.8 2.8 0 7.02 0h9.96zm.05 2.23H7.06c-1.45 0-2.7.43-3.53 1.25a4.82 4.82 0 0 0-1.3 3.54v9.92c0 1.5.43 2.7 1.3 3.58a5 5 0 0 0 3.53 1.25h9.88a5 5 0 0 0 3.53-1.25 4.73 4.73 0 0 0 1.4-3.54V7.02a5 5 0 0 0-1.3-3.49 4.82 4.82 0 0 0-3.54-1.3zM12 5.76c3.39 0 6.2 2.8 6.2 6.2a6.2 6.2 0 0 1-12.4 0 6.2 6.2 0 0 1 6.2-6.2zm0 2.22a3.99 3.99 0 0 0-3.97 3.97A3.99 3.99 0 0 0 12 15.92a3.99 3.99 0 0 0 3.97-3.97A3.99 3.99 0 0 0 12 7.98zm6.44-3.77a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-4">产品</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">功能</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">定价</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API接口</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">集成插件</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-4">资源</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">文档</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">教程</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">案例</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="font-bold text-lg mb-4">公司</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">博客</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">加入我们</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-500 mb-4 md:mb-0">© 2023 AI创想平台. 保留所有权利</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-gray-500 hover:text-white transition-colors">隐私政策</a>
+          <a href="#" class="text-gray-500 hover:text-white transition-colors">服务条款</a>
+          <a href="#" class="text-gray-500 hover:text-white transition-colors">Cookie政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 添加轮播功能
+    document.addEventListener('DOMContentLoaded', function() {
+      const slider = document.querySelector('.testimonials-slider');
+      const slides = document.querySelectorAll('.testimonial-slide');
+      const prevBtn = document.querySelector('.testimonial-prev');
+      const nextBtn = document.querySelector('.testimonial-next');
+      const indicators = document.querySelectorAll('.testimonial-indicator');
+      
+      let currentIndex = 0;
+      const isMobile = window.innerWidth < 768;
+      const slideCount = slides.length;
+      
+      // 初始化轮播位置
+      updateSlider();
+      
+      // 更新轮播位置函数
+      function updateSlider() {
+        if (isMobile) {
+          slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        } else {
+          // 在桌面端，我们每次移动一个slide的宽度（33.33%）
+          slider.style.transform = `translateX(-${currentIndex * 33.33}%)`;
+        }
+        
+        // 更新指示器状态
+        indicators.forEach((indicator, index) => {
+          if (index === currentIndex) {
+            indicator.classList.add('active');
+            indicator.classList.remove('bg-gray-200');
+            indicator.classList.add('bg-primary-200');
+          } else {
+            indicator.classList.remove('active');
+            indicator.classList.remove('bg-primary-200');
+            indicator.classList.add('bg-gray-200');
+          }
+        });
+      }
+      
+      // 下一张幻灯片
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % slideCount;
+        updateSlider();
+      }
+      
+      // 上一张幻灯片
+      function prevSlide() {
+        currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+        updateSlider();
+      }
+      
+      // 绑定事件
+      if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+      if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+      
+      // 指示器点击事件
+      indicators.forEach(indicator => {
+        indicator.addEventListener('click', function() {
+          currentIndex = parseInt(this.dataset.index);
+          updateSlider();
+        });
+      });
+      
+      // 自动轮播（可选）
+      setInterval(nextSlide, 5000);
+      
+      // 监听调整大小事件
+      window.addEventListener('resize', function() {
+        const wasDesktop = !isMobile;
+        const nowMobile = window.innerWidth < 768;
+        
+        // 如果视口大小从移动端变为桌面端，或从桌面端变为移动端，则更新幻灯片
+        if (wasDesktop !== nowMobile) {
+          updateSlider();
+        }
+      });
+      
+      // 添加触摸滑动支持
+      let touchStartX = 0;
+      let touchEndX = 0;
+      
+      slider.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+      
+      slider.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+      
+      function handleSwipe() {
+        if (touchEndX < touchStartX) {
+          // 向左滑动 - 下一张
+          nextSlide();
+        } else if (touchEndX > touchStartX) {
+          // 向右滑动 - 上一张
+          prevSlide();
+        }
+      }
+    });
+  </script>
+</body>
+</html> 

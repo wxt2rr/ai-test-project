@@ -1,0 +1,418 @@
+'use client';
+
+import React, { useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
+import Button from '../../components/Button';
+import AdvancedSettings, { AdvancedSettingsType } from '../../components/AdvancedSettings';
+import SlideInView from '../../components/animate-ui/slide-in-view';
+import AnimatedBackground from '../../components/animate-ui/animated-background';
+
+export default function GeneratePage() {
+  const router = useRouter();
+  const [prompt, setPrompt] = useState<string>('');
+  const [negativePrompt, setNegativePrompt] = useState<string>('');
+  const [generating, setGenerating] = useState<boolean>(false);
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
+  const [selectedStyle, setSelectedStyle] = useState<string>('realistic');
+  const [selectedRatio, setSelectedRatio] = useState<string>('1:1');
+  const [error, setError] = useState<string | null>(null);
+  const [advancedSettings, setAdvancedSettings] = useState<AdvancedSettingsType>({
+    steps: 30,
+    guidance: 7.5,
+    seed: null,
+    useSeed: false,
+    enhanceDetail: false,
+    reduceNoise: false,
+  });
+  
+  const canvasRef = useRef<HTMLDivElement>(null);
+  
+  const styles = [
+    { id: 'realistic', name: '写实风格', icon: '🖼️' },
+    { id: 'anime', name: '动漫风格', icon: '🎨' },
+    { id: 'sketch', name: '素描风格', icon: '✏️' },
+    { id: 'watercolor', name: '水彩风格', icon: '💦' },
+    { id: 'oil', name: '油画风格', icon: '🎭' },
+    { id: 'digital', name: '数字艺术', icon: '💻' },
+  ];
+  
+  const ratios = [
+    { id: '1:1', name: '正方形', width: 512, height: 512 },
+    { id: '4:3', name: '横版', width: 640, height: 480 },
+    { id: '3:4', name: '竖版', width: 480, height: 640 },
+    { id: '16:9', name: '宽屏', width: 640, height: 360 },
+  ];
+  
+  const handleGenerate = async () => {
+    if (!prompt.trim()) {
+      setError('请输入图像描述');
+      return;
+    }
+    
+    setGenerating(true);
+    setError(null);
+    
+    try {
+      // 这里是模拟API调用，实际应用中应替换为真实API
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // 假设这是生成的图像URL
+      const placeholderImage = 'https://placehold.co/600x400/22c55e/FFFFFF/png?text=AI+生成图像';
+      setGeneratedImage(placeholderImage);
+    } catch (err) {
+      setError('生成图像时出错，请重试');
+      console.error('Error generating image:', err);
+    } finally {
+      setGenerating(false);
+    }
+  };
+  
+  const handleSave = () => {
+    if (generatedImage) {
+      // 在实际项目中实现保存功能
+      alert('图像已保存到您的作品集');
+    }
+  };
+  
+  const handleDownload = () => {
+    if (generatedImage) {
+      // 在实际项目中实现下载功能
+      const link = document.createElement('a');
+      link.href = generatedImage;
+      link.download = `ai-generated-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+  
+  const handleClear = () => {
+    setPrompt('');
+    setNegativePrompt('');
+    setGeneratedImage(null);
+    setError(null);
+  };
+
+  // 动画变体
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 20 },
+    show: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        type: "spring", 
+        stiffness: 300, 
+        damping: 20
+      }
+    }
+  };
+  
+  return (
+    <motion.div 
+      className="min-h-screen flex flex-col bg-gray-50"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
+      <Navbar />
+      <motion.main 
+        className="flex-grow py-8"
+        initial="hidden"
+        animate="show"
+        variants={staggerContainer}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Control Panel - Left Side */}
+            <SlideInView direction="right" className="w-full lg:w-1/3">
+              <motion.div 
+                className="bg-white p-6 rounded-2xl shadow-sm"
+                variants={fadeInUp}
+              >
+                <h1 className="text-2xl font-bold text-gray-900 mb-6">创建您的AI图像</h1>
+                
+                {/* Prompt Input */}
+                <motion.div className="mb-6" variants={fadeInUp}>
+                  <label htmlFor="prompt" className="block text-sm font-medium text-gray-700 mb-2">
+                    图像描述
+                  </label>
+                  <motion.textarea
+                    id="prompt"
+                    rows={4}
+                    className="w-full px-3 py-2 text-gray-700 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    placeholder="描述您想要生成的图像，例如：一只站在山顶的金毛犬，背景是日落..."
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
+                    whileFocus={{ 
+                      boxShadow: '0 0 0 3px rgba(185, 251, 98, 0.3)',
+                      borderColor: '#b9fb62' 
+                    }}
+                  ></motion.textarea>
+                </motion.div>
+                
+                {/* Negative Prompt */}
+                <motion.div className="mb-6" variants={fadeInUp}>
+                  <label htmlFor="negativePrompt" className="block text-sm font-medium text-gray-700 mb-2">
+                    负面描述（可选）
+                  </label>
+                  <motion.textarea
+                    id="negativePrompt"
+                    rows={2}
+                    className="w-full px-3 py-2 text-gray-700 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    placeholder="您不希望在图像中出现的元素，例如：模糊，低质量，扭曲..."
+                    value={negativePrompt}
+                    onChange={(e) => setNegativePrompt(e.target.value)}
+                    whileFocus={{ 
+                      boxShadow: '0 0 0 3px rgba(185, 251, 98, 0.3)',
+                      borderColor: '#b9fb62' 
+                    }}
+                  ></motion.textarea>
+                </motion.div>
+                
+                {/* Styles Selection */}
+                <motion.div className="mb-6" variants={fadeInUp}>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    艺术风格
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {styles.map((style, index) => (
+                      <motion.button
+                        key={style.id}
+                        className={`flex items-center justify-center p-3 rounded-lg border transition-all ${
+                          selectedStyle === style.id
+                            ? 'bg-green-50 border-green-600 text-green-700'
+                            : 'border-gray-200 hover:bg-gray-50'
+                        }`}
+                        onClick={() => setSelectedStyle(style.id)}
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 * index }}
+                      >
+                        <span className="mr-2">{style.icon}</span>
+                        <span>{style.name}</span>
+                      </motion.button>
+                    ))}
+                  </div>
+                </motion.div>
+                
+                {/* Ratio Selection */}
+                <motion.div className="mb-6" variants={fadeInUp}>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    图像比例
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {ratios.map((ratio, index) => (
+                      <motion.button
+                        key={ratio.id}
+                        className={`px-4 py-2 rounded-lg border transition-all ${
+                          selectedRatio === ratio.id
+                            ? 'bg-green-50 border-green-600 text-green-700'
+                            : 'border-gray-200 hover:bg-gray-50'
+                        }`}
+                        onClick={() => setSelectedRatio(ratio.id)}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.98 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 * index }}
+                      >
+                        {ratio.name} ({ratio.id})
+                      </motion.button>
+                    ))}
+                  </div>
+                </motion.div>
+                
+                {/* Advanced Settings */}
+                <motion.div className="mb-6 border-t border-gray-100 pt-4" variants={fadeInUp}>
+                  <AdvancedSettings 
+                    onChange={setAdvancedSettings} 
+                    defaultSettings={advancedSettings}
+                  />
+                </motion.div>
+                
+                {/* Actions */}
+                <motion.div 
+                  className="flex flex-col space-y-3"
+                  variants={fadeInUp}
+                >
+                  <Button
+                    onClick={handleGenerate}
+                    disabled={generating}
+                    className="w-full"
+                  >
+                    {generating ? '生成中...' : '生成图像'}
+                  </Button>
+                  
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="secondary"
+                      onClick={handleClear}
+                      className="flex-1"
+                    >
+                      清空
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      onClick={() => router.push('/gallery')}
+                      className="flex-1"
+                    >
+                      我的作品
+                    </Button>
+                  </div>
+                </motion.div>
+                
+                {/* Error Message */}
+                {error && (
+                  <motion.div 
+                    className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 15 }}
+                  >
+                    {error}
+                  </motion.div>
+                )}
+              </motion.div>
+            </SlideInView>
+            
+            {/* Preview Area - Right Side */}
+            <SlideInView direction="left" delay={0.3} className="w-full lg:w-2/3">
+              <motion.div className="bg-white p-6 rounded-2xl shadow-sm" variants={fadeInUp}>
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-xl font-semibold text-gray-900">预览区域</h2>
+                  {generatedImage && (
+                    <motion.div 
+                      className="flex space-x-2"
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ type: "spring" }}
+                    >
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleSave}
+                      >
+                        保存到作品集
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={handleDownload}
+                      >
+                        下载图像
+                      </Button>
+                    </motion.div>
+                  )}
+                </div>
+                
+                <div 
+                  ref={canvasRef}
+                  className="w-full aspect-[4/3] bg-gray-50 rounded-lg flex items-center justify-center relative overflow-hidden"
+                >
+                  {!generatedImage ? (
+                    <AnimatedBackground 
+                      variant="particles" 
+                      intensity="low"
+                      className="h-full w-full"
+                    >
+                      <div className="w-full h-full flex items-center justify-center">
+                        <p className="text-gray-400 text-lg">开始创建您的AI艺术...</p>
+                      </div>
+                    </AnimatedBackground>
+                  ) : (
+                    <motion.div 
+                      className="w-full h-full"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <img 
+                        src={generatedImage} 
+                        alt="AI Generated" 
+                        className="w-full h-full object-contain"
+                      />
+                    </motion.div>
+                  )}
+                  
+                  {generating && (
+                    <motion.div 
+                      className="absolute inset-0 bg-black/40 flex items-center justify-center"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    >
+                      <motion.div 
+                        className="p-4 bg-white rounded-lg shadow-lg"
+                        animate={{ scale: [1, 1.05, 1] }}
+                        transition={{ 
+                          repeat: Infinity, 
+                          duration: 1.5,
+                          ease: "easeInOut" 
+                        }}
+                      >
+                        <p className="text-green-600 font-medium">AI正在创作您的图像...</p>
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </div>
+                
+                {/* 创作提示 */}
+                <motion.div 
+                  className="mt-6 p-4 bg-gray-50 rounded-lg"
+                  variants={fadeInUp}
+                >
+                  <h3 className="text-sm font-medium text-gray-700 mb-2">创作提示</h3>
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    <motion.li 
+                      className="flex items-start"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <span className="mr-2">✨</span>
+                      <span>使用详细的描述获得更精确的结果</span>
+                    </motion.li>
+                    <motion.li 
+                      className="flex items-start"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <span className="mr-2">📝</span>
+                      <span>将负面提示用于排除不想要的元素</span>
+                    </motion.li>
+                    <motion.li 
+                      className="flex items-start"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      <span className="mr-2">🎨</span>
+                      <span>不同艺术风格会产生截然不同的效果</span>
+                    </motion.li>
+                  </ul>
+                </motion.div>
+              </motion.div>
+            </SlideInView>
+          </div>
+        </div>
+      </motion.main>
+      <Footer />
+    </motion.div>
+  );
+} 

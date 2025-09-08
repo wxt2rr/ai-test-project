@@ -1,0 +1,21 @@
+version: "Apple Swift version 6.1 (swiftlang-6.1.0.110.21 clang-1700.0.13.3)"
+options: "00874ff162bd3b0bed2a867a572f2a5568e5696b0d22f41d2fea409e7099140a"
+build_start_time: [1756014922, 497466000]
+build_end_time: [1756014929, 841412000]
+inputs:
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/AppDelegate.swift": [1756014905, 899304873]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/CursorTracker.swift": [1756009055, 109521104]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/HotkeyManager.swift": [1756010007, 598566572]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputActivityMonitor.swift": [1756009055, 109464394]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/InputMethodMonitor.swift": [1756012144, 817789168]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/MainCoordinator.swift": [1756011843, 323483821]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PermissionManager.swift": [1756011843, 323688952]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/PreferencesManager.swift": [1756000406, 262268173]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Core/StatusBarManager.swift": [1756011843, 323601283]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/Models/InputModels.swift": [1756007554, 686768508]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorView.swift": [1756007554, 648576216]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/FloatingIndicatorWindow.swift": [1756007554, 681756624]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/PreferencesWindowController.swift": [1756000423, 116214129]
+  "/Users/wangxt/myspace/aaa/InputIndicatorApp/InputIndicatorApp/UI/StatusMenuController.swift": [1756000423, 116455211]
+  ? "/Users/wangxt/myspace/aaa/InputIndicatorApp/build/InputIndicatorApp.build/Release/InputIndicatorApp.build/DerivedSources/GeneratedAssetSymbols.swift"
+  : [1756014922, 141372230]

@@ -1,0 +1,103 @@
+import Cocoa
+
+@main  
+class AppDelegate: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem?
+    
+    func applicationDidFinishLaunching(_ aNotification: Notification) {
+        // 写入系统日志确保代码执行
+        NSLog("========== IMIndicator 启动 ==========")
+        print("控制台输出：IMIndicator 应用启动中...")
+        
+        // 设置为后台应用
+        NSApp.setActivationPolicy(.accessory)
+        NSLog("设置应用类型为后台应用")
+        
+        // 创建菜单栏图标
+        createMenuBarIcon()
+        
+        // 延迟申请权限
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            self.requestPermission()
+        }
+        
+        NSLog("========== IMIndicator 启动完成 ==========")
+    }
+    
+    private func createMenuBarIcon() {
+        NSLog("开始创建菜单栏图标...")
+        
+        statusItem = NSStatusBar.system.statusItem(withLength: 30)
+        
+        guard let button = statusItem?.button else {
+            NSLog("❌ 无法创建菜单栏按钮")
+            return
+        }
+        
+        button.title = "输"
+        button.font = NSFont.systemFont(ofSize: 14, weight: .bold)
+        button.action = #selector(statusItemClicked)
+        button.target = self
+        
+        // 确保显示
+        statusItem?.isVisible = true
+        
+        NSLog("✅ 菜单栏图标创建完成")
+        
+        // 延迟验证
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            NSLog("验证菜单栏状态 - 可见: \(self.statusItem?.isVisible ?? false)")
+        }
+    }
+    
+    @objc private func statusItemClicked() {
+        NSLog("菜单栏图标被点击！")
+        
+        let alert = NSAlert()
+        alert.messageText = "IMIndicator 工作正常"
+        alert.informativeText = "菜单栏图标已成功显示并响应点击！"
+        alert.addButton(withTitle: "确定")
+        alert.runModal()
+    }
+    
+    private func requestPermission() {
+        NSLog("开始申请辅助功能权限...")
+        
+        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true]
+        let hasPermission = AXIsProcessTrustedWithOptions(options as CFDictionary)
+        
+        NSLog("权限状态: \(hasPermission)")
+        
+        if hasPermission {
+            NSLog("✅ 已获得辅助功能权限")
+        } else {
+            NSLog("⚠️ 需要授予辅助功能权限")
+            showPermissionAlert()
+        }
+    }
+    
+    private func showPermissionAlert() {
+        let alert = NSAlert()
+        alert.messageText = "需要辅助功能权限"
+        alert.informativeText = """
+        IMIndicator 需要辅助功能权限来工作。
+        
+        请在系统偏好设置中：
+        1. 打开 安全性与隐私 > 隐私 > 辅助功能
+        2. 勾选 IMIndicator
+        """
+        alert.addButton(withTitle: "打开设置")
+        alert.addButton(withTitle: "稍后")
+        
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                NSWorkspace.shared.open(url)
+            }
+        }
+    }
+    
+    func applicationWillTerminate(_ aNotification: Notification) {
+        NSLog("IMIndicator 应用即将退出")
+    }
+} 

@@ -1,0 +1,33 @@
+{
+  "name": "browser-ai-extension",
+  "version": "1.0.0",
+  "description": "An AI-powered browser assistant that helps you control your browser through natural language commands",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "browser",
+    "extension",
+    "ai",
+    "assistant",
+    "chrome",
+    "firefox"
+  ],
+  "author": "Browser AI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "babel-loader": "^10.0.0",
+    "copy-webpack-plugin": "^13.0.0",
+    "sharp": "^0.34.3",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "dependencies": {
+    "openai": "^4.0.0"
+  }
+}
